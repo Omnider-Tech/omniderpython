@@ -88,3 +88,5 @@ tokens = client.oauth.exchange_code(
 )
 refreshed = client.oauth.refresh(refresh_token=tokens["refresh_token"], client_id="my-app")
 ```
+
+`campaigns.list` → `GET /campaigns` (`page`, `search`, `channel_id`, `status`, `is_active`).
