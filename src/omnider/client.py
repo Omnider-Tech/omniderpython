@@ -7,6 +7,7 @@ import httpx
 from omnider.http import HttpClient
 from omnider.resources.agents import Agents
 from omnider.resources.campaigns import Campaigns
+from omnider.resources.channels import Channels
 from omnider.resources.contacts import Contacts
 from omnider.resources.departments import Departments
 from omnider.resources.labels import Labels
@@ -45,6 +46,7 @@ class OmniderClient:
         self.templates = Templates(self._http)
         self.whatsapp_templates = WhatsappTemplates(self._http)
         self.campaigns = Campaigns(self._http)
+        self.channels = Channels(self._http)
 
     def close(self) -> None:
         self._http.close()
