@@ -12,6 +12,7 @@ from omnider.resources.campaigns import Campaigns
 from omnider.resources.channels import Channels
 from omnider.resources.contacts import Contacts
 from omnider.resources.departments import Departments
+from omnider.resources.emails import Emails
 from omnider.resources.labels import Labels
 from omnider.resources.messages import Messages
 from omnider.resources.oauth import OAuth
@@ -53,6 +54,7 @@ class OmniderClient:
         self.appointments = Appointments(self._http)
         self.calls = Calls(self._http)
         self.messages = Messages(self._http)
+        self.emails = Emails(self._http)
 
     def close(self) -> None:
         self._http.close()
