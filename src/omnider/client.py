@@ -5,8 +5,13 @@ from typing import Any
 import httpx
 
 from omnider.http import HttpClient
+from omnider.resources.agents import Agents
 from omnider.resources.contacts import Contacts
+from omnider.resources.departments import Departments
+from omnider.resources.labels import Labels
 from omnider.resources.oauth import OAuth
+from omnider.resources.templates import Templates
+from omnider.resources.whatsapp_templates import WhatsappTemplates
 
 DEFAULT_BASE_URI = "https://rest.omnider.com"
 
@@ -33,6 +38,11 @@ class OmniderClient:
         )
         self.contacts = Contacts(self._http)
         self.oauth = OAuth(self._http)
+        self.labels = Labels(self._http)
+        self.departments = Departments(self._http)
+        self.agents = Agents(self._http)
+        self.templates = Templates(self._http)
+        self.whatsapp_templates = WhatsappTemplates(self._http)
 
     def close(self) -> None:
         self._http.close()
