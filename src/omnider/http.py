@@ -55,11 +55,7 @@ class HttpClient:
         self._client = client or httpx.Client(
             base_url=self.base_uri + "/",
             timeout=timeout,
-            headers={
-                "Accept": "application/json",
-                "Authorization": f"Bearer {api_key}",
-                "X-API-Token": api_key,
-            },
+            headers={"Accept": "application/json"},
         )
 
     def close(self) -> None:
@@ -73,6 +69,7 @@ class HttpClient:
         *,
         query: dict[str, Any] | None = None,
         body: dict[str, Any] | None = None,
+        public: bool = False,
     ) -> dict[str, Any]:
         uri = path.lstrip("/")
         qs = _build_query(query)
@@ -80,6 +77,9 @@ class HttpClient:
             uri = f"{uri}&{qs}" if "?" in uri else f"{uri}?{qs}"
 
         headers: dict[str, str] = {}
+        if not public and self.api_key:
+            headers["Authorization"] = f"Bearer {self.api_key}"
+            headers["X-API-Token"] = self.api_key
         content = None
         if body is not None:
             headers["Content-Type"] = "application/json"
@@ -119,6 +119,10 @@ class HttpClient:
 
     def post(self, path: str, body: dict[str, Any] | None = None) -> dict[str, Any]:
         return self.request("POST", path, body=body)
+
+    def post_public(self, path: str, body: dict[str, Any] | None = None) -> dict[str, Any]:
+        """POST without Authorization / X-API-Token (OAuth token endpoint)."""
+        return self.request("POST", path, body=body, public=True)
 
     def put(self, path: str, body: dict[str, Any] | None = None) -> dict[str, Any]:
         return self.request("PUT", path, body=body)
