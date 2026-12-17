@@ -133,7 +133,7 @@ refreshed = client.oauth.refresh(refresh_token=tokens["refresh_token"], client_i
 
 `campaigns.list` → `GET /campaigns` (`page`, `search`, `channel_id`, `status`, `is_active`).
 
-`channels.list` / `connection` → `GET /channels`, `GET /channels/:id/connection`.
+`channels.list` / `connection` → `GET /channels`, `GET /channels/:id/connection`. `ai` / `update_ai`, `persona` / `update_persona`, `auto_label` / `update_auto_label`, `session_reminder` / `update_session_reminder` → `GET|PATCH /channels/:id/ai`, `/ai/persona`, `/ai/auto-label`, `/ai/session-reminder`.
 
 `appointments.availability` / `create` / `retrieve` / `cancel` → `GET /appointments/availability`, `POST /appointments`, `GET /appointments/:id`, `PATCH /appointments/:id`.
 
